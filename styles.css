@@ -1,0 +1,25 @@
+:root{
+  --bg1:#2b0036;
+  --bg2:#5b1fa8;
+  --accent:#caa0ff;
+  --card:#ffffff0f;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+}
+.container{width:100%;max-width:420px;padding:24px;text-align:center}
+h1{margin:0 0 16px;color:var(--accent);font-size:28px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.06);padding:20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+.cat{font-size:64px;margin-bottom:8px}
+.fortune{min-height:54px;margin-bottom:12px;color:#fff;font-size:16px;line-height:1.3}
+#askBtn{background:linear-gradient(180deg,var(--accent),#a36bff);border:none;padding:10px 16px;border-radius:10px;color:#2a0033;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.35)}
+#askBtn:active{transform:translateY(1px)}
+@media (max-width:420px){.container{padding:16px}.cat{font-size:52px}}

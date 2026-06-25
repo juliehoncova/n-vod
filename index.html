@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kočičí věštírna</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Kočičí věštírna</h1>
+    <div class="card">
+      <div class="cat">🐱</div>
+      <div id="fortune" class="fortune">Klikni na tlačítko a kočka ti poví věštbu.</div>
+      <button id="askBtn">Zeptej se kočky</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kočičí Věštírna</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #8e44ad;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(142, 68, 173, 0.2);
+        }
+
+        .cat {
+            font-size: 80px;
+            margin: 30px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .fortune-box {
+            background: linear-gradient(135deg, #f3e7f5 0%, #ede7f6 100%);
+            border: 3px solid #c39bd3;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fortune-text {
+            font-size: 1.3em;
+            color: #5b3a7d;
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .fortune-text.hidden {
+            display: none;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(142, 68, 173, 0.4);
+            margin-top: 20px;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(142, 68, 173, 0.6);
+        }
+
+        .button:active {
+            transform: translateY(-1px);
+        }
+
+        .reset-button {
+            background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 100%);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-left: 10px;
+        }
+
+        .reset-button:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .stars {
+            font-size: 1.5em;
+            margin: 20px 0;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Kočičí Věštírna ✨</h1>
+        
+        <div class="cat">🐱</div>
+        
+        <div class="stars">⭐ 🌙 ⭐</div>
+        
+        <p style="color: #8e44ad; font-size: 1.1em; margin-bottom: 20px;">
+            Tajemná kočka ti prozradí tvoji budoucnost!
+        </p>
+        
+        <div class="fortune-box">
+            <div class="fortune-text hidden" id="fortuneText"></div>
+            <div style="color: #b19cd9; font-size: 1.2em;" id="defaultText">
+                Klikni na tlačítko a nech se překvapit! 🔮
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button class="button" onclick="getFortune()">Věšť mi!</button>
+            <button class="button reset-button" onclick="resetFortune()">Vymazat</button>
+        </div>
+    </div>
+
+    <script>
+        const fortunes = [
+            "Čeká tě překvapivá radost! 🎉",
+            "Tvůj den bude plný klidu a pokoje. 🧘",
+            "Přijde nový přítel do tvého života! 👋",
+            "Teď je ten správný čas na změnu! 🌟",
+            "Cosi tajného se brzy prozradí. 🤫",
+            "Vaše budoucnost je zářivá! ☀️",
+            "Neboj se, vše bude dobré! 💪",
+            "Čeká tě nové dobrodružství! 🗺️",
+            "Láska přijde ze strany, kterou nečekáš! 💖",
+            "Má pro tebe zvláštní zprávu - buď trpělivý! ⏳",
+            "Kočička vidí velký úspěch v tvé budoucnosti! 🏆",
+            "Tvoje přání se brzy splní! 🎁",
+            "Přítelé ti brzy překvapí! 🎊",
+            "Čeká tě chvíle plná smíchu! 😄",
+            "Budoucnost je psána hvězdami! ✨",
+            "Má pro tebe radu: poslouchej své srdce! 💝",
+            "Něco geniálního tě napadne! 💡",
+            "Zdraví bude tvým největším bohatstvím! 🌿",
+            "Čas na nový začátek! 🌅",
+            "Kočička vidí tvůj neuvěřitelný potenciál! 🚀"
+        ];
+
+        function getFortune() {
+            const fortuneText = document.getElementById('fortuneText');
+            const defaultText = document.getElementById('defaultText');
+            
+            // Vybrat náhodnou věštbu
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            const fortune = fortunes[randomIndex];
+            
+            // Skrýt výchozí text a zobrazit věštbu
+            defaultText.style.display = 'none';
+            fortuneText.innerHTML = fortune;
+            fortuneText.classList.remove('hidden');
+            
+            // Přidat animaci
+            fortuneText.style.animation = 'none';
+            setTimeout(() => {
+                fortuneText.style.animation = 'fadeIn 0.5s ease-in';
+            }, 10);
+        }
+
+        function resetFortune() {
+            const fortuneText = document.getElementById('fortuneText');
+            const defaultText = document.getElementById('defaultText');
+            
+            fortuneText.classList.add('hidden');
+            defaultText.style.display = 'block';
+        }
+
+        // Přidat animaci
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
